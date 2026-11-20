@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<link rel="icon" href="ico.jpg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>heyiweiTeam — 热爱编写小程序</title>
+<meta name="description" content="heyiweiTeam，创始人 Mscn_qwq。热爱编写小程序，研究小程序。QQ 群：307703467">
+<style>
+  :root{
+    --bg:#080a0f;
+    --bg-soft:#0d1017;
+    --card:rgba(255,255,255,.035);
+    --line:rgba(255,255,255,.09);
+    --text:#e8ecf4;
+    --muted:#8b93a7;
+    --brand:#5eead4;
+    --brand2:#7c8cff;
+    --radius:16px;
+    --max:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* 背景光晕 */
+  .glow{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .glow::before,.glow::after{
+    content:"";position:absolute;border-radius:50%;filter:blur(120px);opacity:.22;
+  }
+  .glow::before{width:520px;height:520px;background:var(--brand);top:-180px;left:-120px}
+  .glow::after{width:560px;height:560px;background:var(--brand2);top:120px;right:-200px}
+
+  /* 顶栏 */
+  header{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(8,10,15,.72);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:28px;height:66px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3px}
+  .logo{
+    width:30px;height:30px;border-radius:9px;
+    object-fit:cover;display:block;
+    border:1px solid var(--line);
+  }
+  .nav-links{display:flex;gap:26px;margin-left:auto;font-size:14.5px;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:10px 18px;border-radius:11px;font-size:14.5px;font-weight:600;
+    border:1px solid var(--line);transition:.18s;cursor:pointer;background:transparent;color:var(--text);
+  }
+  .btn:hover{border-color:rgba(255,255,255,.25);transform:translateY(-1px)}
+  .btn-primary{
+    background:linear-gradient(135deg,var(--brand),var(--brand2));
+    color:#06121a;border:none;
+  }
+  .btn-primary:hover{filter:brightness(1.08)}
+  .burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);
+    color:var(--text);border-radius:10px;padding:7px 11px;font-size:17px;cursor:pointer}
+
+  /* Hero */
+  main{position:relative;z-index:1}
+  .hero{padding:104px 0 76px;text-align:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 14px;border:1px solid var(--line);border-radius:999px;
+    font-size:13px;color:var(--muted);background:var(--card);
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--brand);
+    box-shadow:0 0 12px var(--brand)}
+  h1{
+    font-size:clamp(38px,7vw,70px);line-height:1.1;margin:22px 0 8px;letter-spacing:-1.5px;
+    background:linear-gradient(120deg,#fff 20%,var(--brand) 55%,var(--brand2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .tagline{font-size:clamp(17px,2.4vw,22px);font-weight:600;color:#cbd3e1}
+  .lead{max-width:640px;margin:18px auto 0;color:var(--muted);font-size:16px}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+  .stats{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    max-width:720px;margin:64px auto 0;
+    background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  }
+  .stat{background:var(--bg-soft);padding:22px 12px}
+  .stat b{display:block;font-size:20px;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{font-size:13px;color:var(--muted)}
+
+  /* 通用 section */
+  section{padding:82px 0;border-top:1px solid var(--line)}
+  .eyebrow{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--brand)}
+  h2{font-size:clamp(26px,4vw,38px);margin:12px 0 10px;letter-spacing:-.5px}
+  .sub{color:var(--muted);max-width:620px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;transition:.22s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:rgba(94,234,212,.35);background:rgba(255,255,255,.055)}
+  .ico{
+    width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;
+    background:linear-gradient(135deg,rgba(94,234,212,.16),rgba(124,140,255,.16));
+    border:1px solid var(--line);margin-bottom:16px;
+  }
+  .card h3{font-size:17px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:14.5px}
+
+  /* 创始人 */
+  .founder{
+    display:flex;align-items:center;gap:26px;flex-wrap:wrap;
+    background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px;margin-top:44px;
+  }
+  .avatar{
+    width:88px;height:88px;border-radius:24px;flex:none;overflow:hidden;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));
+    border:1px solid var(--line);
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .tag{
+    display:inline-block;padding:4px 11px;border-radius:999px;font-size:12.5px;
+    border:1px solid var(--line);color:var(--muted);margin:4px 6px 0 0;
+  }
+
+  /* 社区 */
+  .qq{
+    margin-top:44px;background:
+      radial-gradient(600px 200px at 15% 0%,rgba(94,234,212,.10),transparent),var(--card);
+    border:1px solid var(--line);border-radius:22px;padding:38px;
+    display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap;
+  }
+  .qq-num{
+    font-family:ui-monospace,Consolas,monospace;font-size:30px;font-weight:700;letter-spacing:2px;
+    margin-top:6px;
+  }
+
+  /* 页脚 */
+  footer{border-top:1px solid var(--line);padding:52px 0 34px;background:var(--bg-soft);position:relative;z-index:1}
+  .f-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:34px}
+  footer h4{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  footer li{list-style:none;margin-bottom:9px;font-size:14.5px;color:var(--muted)}
+  footer li a:hover{color:var(--text)}
+  .copy{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);
+    color:#5f6678;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  /* 提示条 */
+  #toast{
+    position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+    background:#111725;border:1px solid var(--line);color:var(--text);
+    padding:11px 20px;border-radius:12px;font-size:14px;opacity:0;
+    transition:.25s;pointer-events:none;z-index:99;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* 滚动动画 */
+  .reveal{opacity:0;transform:translateY(18px);transition:.6s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:820px){
+    .nav-links{
+      position:absolute;top:66px;left:0;right:0;flex-direction:column;gap:0;
+      background:rgba(8,10,15,.97);border-bottom:1px solid var(--line);display:none;
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{padding:15px 24px;border-top:1px solid var(--line)}
+    .burger{display:block}
+    .nav>.btn-primary{display:none}
+    .f-grid{grid-template-columns:1fr 1fr}
+    .hero{padding:70px 0 50px}
+    .grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand"><img src="ico.jpg" alt="heyiweiTeam" class="logo"> heyiweiTeam</a>
+    <button class="burger" id="burger" aria-label="菜单">☰</button>
+    <nav class="nav-links" id="menu">
+      <a href="#about">关于</a>
+      <a href="#skills">方向</a>
+      <a href="#founder">创始人</a>
+      <a href="#community">社区</a>
+    </nav>
+    <a href="#community" class="btn btn-primary">加入我们</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <div class="wrap hero">
+    <span class="badge"><span class="dot"></span> 一个认真折腾的小团队</span>
+    <h1>heyiweiTeam</h1>
+    <p class="tagline">热爱编写小程序，也热衷于研究小程序。</p>
+    <p class="lead">
+      我喜欢把想法变成能跑起来的东西：一个小工具、一段脚本、一次有意思的逆向分析。
+      不追求宏大叙事，只在意代码是否优雅、程序是否好用。
+    </p>
+    <div class="cta">
+      <a href="#community" class="btn btn-primary">加入 QQ 群 →</a>
+      <a href="#skills" class="btn">看看我在做什么</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>Mscn_qwq</b><span>创始人 / 唯一成员</span></div>
+      <div class="stat"><b>307703467</b><span>官方 QQ 群</span></div>
+      <div class="stat"><b>∞</b><span>折腾的热情</span></div>
+    </div>
+  </div>
+
+  <!-- 关于 -->
+  <section id="about">
+    <div class="wrap reveal">
+      <span class="eyebrow">About</span>
+      <h2>我们是谁</h2>
+      <p class="sub">heyiweiTeam 由 Mscn_qwq 创建。</p>
+      <div class="grid">
+        <div class="card"><div class="ico">🧩</div><h3>从小处做起</h3><p>一个能解决具体痛点的小程序，胜过十个停留在文档里的宏伟计划。</p></div>
+        <div class="card"><div class="ico">🔍</div><h3>喜欢研究</h3><p>程序怎么运行、数据怎么流动、边界在哪里 —— 搞明白的过程本身就是乐趣。</p></div>
+        <div class="card"><div class="ico">🤝</div><h3>开放交流</h3><p>想法、代码、踩过的坑都欢迎丢进群里，一起讨论比一个人闷头写快得多。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 方向 -->
+  <section id="skills">
+    <div class="wrap reveal">
+      <span class="eyebrow">Focus</span>
+      <h2>我在折腾的方向</h2>
+      <p class="sub">兴趣驱动，随手更新。以下是日常投入比较多的几块。</p>
+      <div class="grid">
+        <div class="card"><div class="ico">🧀</div><h3>编写奶酪</h3><p>Windows 平台实用小工具，帮忙清理电脑垃圾。</p></div>
+        <div class="card"><div class="ico">🧪</div><h3>程序分析</h3><p>静态解析、结构识别与行为观察，理解一个可执行文件到底做了什么。</p></div>
+        <div class="card"><div class="ico">🚀</div><h3>持续更新</h3><p>项目长期维护，有新点子就迭代，欢迎提出需求与反馈。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 创始人 -->
+  <section id="founder">
+    <div class="wrap reveal">
+      <span class="eyebrow">Founder</span>
+      <h2>创始人</h2>
+      <p class="sub">团队的发起人与唯一成员。</p>
+      <div class="founder">
+        <div class="avatar"><img src="ico.jpg" alt="Mscn_qwq"></div>
+        <div style="flex:1;min-width:240px">
+          <h3 style="font-size:24px">Mscn_qwq</h3>
+          <p style="color:var(--muted);margin-top:6px">
+            heyiweiTeam 创始人。热爱编写小程序、研究小程序，喜欢把复杂的东西拆开再重新拼好。
+          </p>
+          <div>
+            <span class="tag">小程序开发</span>
+            <span class="tag">程序研究</span>
+            <span class="tag">工具控</span>
+          </div>
+        </div>
+        <a href="#community" class="btn btn-primary">联系我</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 社区 -->
+  <section id="community">
+    <div class="wrap reveal">
+      <span class="eyebrow">Community</span>
+      <h2>直接和我聊聊</h2>
+      <p class="sub">技术支持、想法交流、合作咨询，全部都在 QQ 群里进行。</p>
+      <div class="qq">
+        <div>
+          <div style="color:var(--muted);font-size:14px">官方 QQ 群</div>
+          <div class="qq-num" id="qqNum">307703467</div>
+          <div style="color:var(--muted);font-size:14px;margin-top:6px">
+            在 QQ 中搜索群号即可申请加入。
+          </div>
+        </div>
+        <div>
+          <button class="btn btn-primary" id="copyBtn">复制群号</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a href="#top" class="brand"><img src="ico.jpg" alt="heyiweiTeam" class="logo"> heyiweiTeam</a>
+        <p style="color:var(--muted);font-size:14.5px;margin-top:12px;max-width:320px">
+          热爱编写小程序，研究小程序。
+        </p>
+      </div>
+      <div>
+        <h4>导航</h4>
+        <ul>
+          <li><a href="#about">关于我们</a></li>
+          <li><a href="#skills">研究方向</a></li>
+          <li><a href="#founder">创始人</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系</h4>
+        <ul>
+          <li><a href="#community">QQ 群 307703467</a></li>
+          <li><a href="#founder">Mscn_qwq</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© <span id="year"></span> heyiweiTeam. All rights reserved.</span>
+      <span>Built with ❤️ by Mscn_qwq</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast">已复制群号 307703467</div>
+
+<script>
+  // 年份
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // 移动端菜单
+  const menu = document.getElementById('menu');
+  document.getElementById('burger').onclick = () => menu.classList.toggle('open');
+  menu.querySelectorAll('a').forEach(a => a.onclick = () => menu.classList.remove('open'));
+
+  // 复制群号
+  const toast = document.getElementById('toast');
+  document.getElementById('copyBtn').onclick = async () => {
+    const num = document.getElementById('qqNum').textContent.trim();
+    try { await navigator.clipboard.writeText(num); }
+    catch(e){
+      const t = document.createElement('textarea');
+      t.value = num; document.body.appendChild(t); t.select();
+      document.execCommand('copy'); t.remove();
+    }
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 1800);
+  };
+
+  // 滚动淡入
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

@@ -1,359 +1,356 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<link rel="icon" href="ico.jpg">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>heyiweiTeam — 热爱编写小程序</title>
-<meta name="description" content="heyiweiTeam，创始人 Mscn_qwq。热爱编写小程序，研究小程序。QQ 群：307703467">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HeyiweiTeam</title>
+<meta name="description" content="HeyiweiTeam 的主页 - 欢迎来到我们的小角落">
+<link rel="icon" href="./img/ico.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Orbitron:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#080a0f;
-    --bg-soft:#0d1017;
-    --card:rgba(255,255,255,.035);
-    --line:rgba(255,255,255,.09);
-    --text:#e8ecf4;
-    --muted:#8b93a7;
-    --brand:#5eead4;
-    --brand2:#7c8cff;
-    --radius:16px;
-    --max:1120px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--bg);color:var(--text);
-    font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-    line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;
-  }
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#333}
+body{width:100%;height:100%;background:transparent;font-family:"Noto Sans SC","HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:#fff}
+a{color:#fff;text-decoration:none}
+button{font-family:inherit}
+::-webkit-scrollbar{width:6px;height:6px;background:transparent}
+::-webkit-scrollbar-thumb{border-radius:10px;background:#eee}
+@media (min-width:910px){body{overflow:hidden}}
+@media (max-width:910px){body{overflow:auto}}
 
-  /* 背景光晕 */
-  .glow{position:fixed;inset:0;pointer-events:none;z-index:0}
-  .glow::before,.glow::after{
-    content:"";position:absolute;border-radius:50%;filter:blur(120px);opacity:.22;
-  }
-  .glow::before{width:520px;height:520px;background:var(--brand);top:-180px;left:-120px}
-  .glow::after{width:560px;height:560px;background:var(--brand2);top:120px;right:-200px}
+.cover{position:fixed;inset:0;z-index:-1;background:linear-gradient(135deg,#2b5876 0%,#4e4376 60%,#35506b 100%)}
+.cover .bg{width:100%;height:100%;object-fit:cover;animation:fade-blur-in .9s cubic-bezier(.25,.46,.45,.94) .1s both}
+.cover .gray{position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,0) 0,rgba(0,0,0,.5) 100%),radial-gradient(rgba(0,0,0,0) 33%,rgba(0,0,0,.3) 166%)}
+@keyframes fade-blur-in{0%{filter:blur(20px) brightness(.3);transform:scale(1.6)}100%{filter:blur(0) brightness(1);transform:scale(1)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
 
-  /* 顶栏 */
-  header{
-    position:sticky;top:0;z-index:50;
-    backdrop-filter:blur(14px);
-    background:rgba(8,10,15,.72);border-bottom:1px solid var(--line);
-  }
-  .nav{display:flex;align-items:center;gap:28px;height:66px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3px}
-  .logo{
-    width:30px;height:30px;border-radius:9px;
-    object-fit:cover;display:block;
-    border:1px solid var(--line);
-  }
-  .nav-links{display:flex;gap:26px;margin-left:auto;font-size:14.5px;color:var(--muted)}
-  .nav-links a:hover{color:var(--text)}
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:10px 18px;border-radius:11px;font-size:14.5px;font-weight:600;
-    border:1px solid var(--line);transition:.18s;cursor:pointer;background:transparent;color:var(--text);
-  }
-  .btn:hover{border-color:rgba(255,255,255,.25);transform:translateY(-1px)}
-  .btn-primary{
-    background:linear-gradient(135deg,var(--brand),var(--brand2));
-    color:#06121a;border:none;
-  }
-  .btn-primary:hover{filter:brightness(1.08)}
-  .burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);
-    color:var(--text);border-radius:10px;padding:7px 11px;font-size:17px;cursor:pointer}
+.cards,.tile{
+  border-radius:16px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25), inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
+  transition: transform .3s, background .3s, box-shadow .3s, border-color .3s;
+  animation: fade .5s both;
+}
+.cards:hover,.tile:hover{transform:scale(1.015);border-color:rgba(255,255,255,.3);box-shadow:0 12px 40px 0 rgba(0,0,0,.3),inset 0 1px 1px 0 rgba(255,255,255,.25)}
+.cards:active,.tile:active{transform:scale(.98)}
+.icon-emoji{font-size:24px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 
-  /* Hero */
-  main{position:relative;z-index:1}
-  .hero{padding:104px 0 76px;text-align:center}
-  .badge{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:6px 14px;border:1px solid var(--line);border-radius:999px;
-    font-size:13px;color:var(--muted);background:var(--card);
-  }
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--brand);
-    box-shadow:0 0 12px var(--brand)}
-  h1{
-    font-size:clamp(38px,7vw,70px);line-height:1.1;margin:22px 0 8px;letter-spacing:-1.5px;
-    background:linear-gradient(120deg,#fff 20%,var(--brand) 55%,var(--brand2));
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .tagline{font-size:clamp(17px,2.4vw,22px);font-weight:600;color:#cbd3e1}
-  .lead{max-width:640px;margin:18px auto 0;color:var(--muted);font-size:16px}
-  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-  .stats{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
-    max-width:720px;margin:64px auto 0;
-    background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
-  }
-  .stat{background:var(--bg-soft);padding:22px 12px}
-  .stat b{display:block;font-size:20px;
-    background:linear-gradient(135deg,var(--brand),var(--brand2));
-    -webkit-background-clip:text;background-clip:text;color:transparent}
-  .stat span{font-size:13px;color:var(--muted)}
+#toast{position:fixed;top:24px;left:50%;transform:translate(-50%,-90px);display:flex;align-items:center;gap:9px;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 32px rgba(0,0,0,.3);padding:11px 22px;border-radius:25px;font-size:.98rem;z-index:9998;opacity:0;transition:transform .35s,opacity .35s;pointer-events:none;white-space:nowrap}
+#toast.show{transform:translate(-50%,0);opacity:1}
+#toast svg{width:18px;height:18px;fill:#fff;flex-shrink:0}
+#toast b{font-weight:700;margin-right:2px}
 
-  /* 通用 section */
-  section{padding:82px 0;border-top:1px solid var(--line)}
-  .eyebrow{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--brand)}
-  h2{font-size:clamp(26px,4vw,38px);margin:12px 0 10px;letter-spacing:-.5px}
-  .sub{color:var(--muted);max-width:620px}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
-  .card{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:26px;transition:.22s;
-  }
-  .card:hover{transform:translateY(-4px);border-color:rgba(94,234,212,.35);background:rgba(255,255,255,.055)}
-  .ico{
-    width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;
-    background:linear-gradient(135deg,rgba(94,234,212,.16),rgba(124,140,255,.16));
-    border:1px solid var(--line);margin-bottom:16px;
-  }
-  .card h3{font-size:17px;margin-bottom:8px}
-  .card p{color:var(--muted);font-size:14.5px}
+#cursor{position:fixed;width:18px;height:18px;border-radius:50%;background:#fff;opacity:.25;z-index:9999;pointer-events:none;transition:opacity .2s,transform .2s}
+#cursor.active{opacity:.5;transform:scale(.5)}
+#cursor.hidden{opacity:0}
+@media (pointer:coarse){#cursor{display:none}}
 
-  /* 创始人 */
-  .founder{
-    display:flex;align-items:center;gap:26px;flex-wrap:wrap;
-    background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px;margin-top:44px;
-  }
-  .avatar{
-    width:88px;height:88px;border-radius:24px;flex:none;overflow:hidden;
-    background:linear-gradient(135deg,var(--brand),var(--brand2));
-    border:1px solid var(--line);
-  }
-  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
-  .tag{
-    display:inline-block;padding:4px 11px;border-radius:999px;font-size:12.5px;
-    border:1px solid var(--line);color:var(--muted);margin:4px 6px 0 0;
-  }
+#main{position:relative;z-index:0;animation:fade .6s both}
+.container{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 16px 80px}
+.all{display:flex;gap:30px;width:100%;max-width:1200px;align-items:center;justify-content:center}
+.left{width:44%;max-width:460px;flex-shrink:0;min-width:0}
+.right{flex:1;min-width:0}
+@media (max-width:910px){.all{flex-direction:column}.left{width:100%;max-width:560px}}
 
-  /* 社区 */
-  .qq{
-    margin-top:44px;background:
-      radial-gradient(600px 200px at 15% 0%,rgba(94,234,212,.10),transparent),var(--card);
-    border:1px solid var(--line);border-radius:22px;padding:38px;
-    display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap;
-  }
-  .qq-num{
-    font-family:ui-monospace,Consolas,monospace;font-size:30px;font-weight:700;letter-spacing:2px;
-    margin-top:6px;
-  }
+.logo{display:flex;align-items:center;gap:22px;max-width:100%;animation:fade .5s both}
+.logo-img{width:110px;height:110px;border-radius:50%;object-fit:cover;box-shadow:0 0 24px rgba(0,0,0,.45);flex-shrink:0}
+.name{font-family:Pacifico,cursive;font-size:clamp(2rem, 4.5vw + .5rem, 3rem);line-height:1.15;padding-bottom:.35rem;text-shadow:0 2px 10px rgba(0,0,0,.4);min-width:0;word-break:break-all}
+@media (max-width:420px){.logo-img{width:88px;height:88px}}
+.description{position:relative;margin-top:48px;padding:26px 42px}
+.description::before,.description::after{font-family:Georgia,"Noto Sans SC",serif;font-weight:700;font-size:2.5rem;position:absolute;opacity:.95}
+.description::before{content:"\201C";top:12px;left:16px}
+.description::after{content:"\201D";bottom:10px;right:16px}
+.description p:first-child{font-family:Pacifico,cursive;font-size:1.3rem;margin-bottom:10px}
+.description p:last-child{line-height:2rem;font-size:.98rem;opacity:.95}
+.social{margin-top:26px;display:flex;align-items:center;gap:26px;padding-left:4px}
+.social a{display:inline-flex;transition:transform .3s;cursor:pointer}
+.social a:hover{transform:scale(1.15)}
+.social img,.social .icon-emoji{width:26px;height:26px}
 
-  /* 页脚 */
-  footer{border-top:1px solid var(--line);padding:52px 0 34px;background:var(--bg-soft);position:relative;z-index:1}
-  .f-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:34px}
-  footer h4{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-  footer li{list-style:none;margin-bottom:9px;font-size:14.5px;color:var(--muted)}
-  footer li a:hover{color:var(--text)}
-  .copy{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);
-    color:#5f6678;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.row1{display:flex;gap:24px;align-items:stretch}
+.row1 .cards{min-width:0;overflow:hidden}
+@media (max-width:910px){.row1{flex-direction:column}}
+.hitokoto{flex:1.15;min-height:190px;padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+.quote-text{font-size:1.12rem;line-height:1.9;word-break:break-all;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;animation:fade .4s}
+.quote-from{align-self:flex-end;font-weight:700;font-size:1.05rem;margin-top:14px}
+.function{flex:1;padding:22px 18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:10px}
+.date{font-size:1.05rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.time{font-family:Orbitron,sans-serif;font-weight:700;font-size:3.3rem;letter-spacing:3px;text-shadow:0 0 14px rgba(255,255,255,.35)}
+.weather{font-size:.95rem;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+@media (max-width:720px){.time{font-size:2.5rem}}
+.links-title{display:flex;align-items:center;gap:10px;margin:28px 2px 16px;font-size:1.15rem;font-weight:700;text-shadow:0 0 6px rgba(0,0,0,.35);animation:fade .5s both}
+.links-title img,.links-title .icon-emoji{width:20px;height:20px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media (max-width:910px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.tiles{grid-template-columns:1fr}}
+.tile{height:100px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:1.12rem}
+.tile:active{transform:scale(1)}
+.tile img,.tile .icon-emoji{width:28px;height:28px}
 
-  /* 提示条 */
-  #toast{
-    position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
-    background:#111725;border:1px solid var(--line);color:var(--text);
-    padding:11px 20px;border-radius:12px;font-size:14px;opacity:0;
-    transition:.25s;pointer-events:none;z-index:99;
-  }
-  #toast.show{opacity:1;transform:translate(-50%,0)}
-
-  /* 滚动动画 */
-  .reveal{opacity:0;transform:translateY(18px);transition:.6s cubic-bezier(.2,.7,.3,1)}
-  .reveal.in{opacity:1;transform:none}
-
-  @media(max-width:820px){
-    .nav-links{
-      position:absolute;top:66px;left:0;right:0;flex-direction:column;gap:0;
-      background:rgba(8,10,15,.97);border-bottom:1px solid var(--line);display:none;
-    }
-    .nav-links.open{display:flex}
-    .nav-links a{padding:15px 24px;border-top:1px solid var(--line)}
-    .burger{display:block}
-    .nav>.btn-primary{display:none}
-    .f-grid{grid-template-columns:1fr 1fr}
-    .hero{padding:70px 0 50px}
-    .grid{grid-template-columns:1fr}
-  }
+#footer{position:fixed;bottom:0;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.3);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-top:1px solid rgba(255,255,255,.08);font-size:.9rem;z-index:5}
 </style>
 </head>
 <body>
-<div class="glow"></div>
 
-<header>
-  <div class="wrap nav">
-    <a href="#top" class="brand"><img src="ico.jpg" alt="heyiweiTeam" class="logo"> heyiweiTeam</a>
-    <button class="burger" id="burger" aria-label="菜单">☰</button>
-    <nav class="nav-links" id="menu">
-      <a href="#about">关于</a>
-      <a href="#skills">方向</a>
-      <a href="#founder">创始人</a>
-      <a href="#community">社区</a>
-    </nav>
-    <a href="#community" class="btn btn-primary">加入我们</a>
-  </div>
-</header>
+<div id="cursor" class="hidden"></div>
 
-<main id="top">
-  <!-- Hero -->
-  <div class="wrap hero">
-    <span class="badge"><span class="dot"></span> 一个认真折腾的小团队</span>
-    <h1>heyiweiTeam</h1>
-    <p class="tagline">热爱编写小程序，也热衷于研究小程序。</p>
-    <p class="lead">
-      我喜欢把想法变成能跑起来的东西：一个小工具、一段脚本、一次有意思的逆向分析。
-      不追求宏大叙事，只在意代码是否优雅、程序是否好用。
-    </p>
-    <div class="cta">
-      <a href="#community" class="btn btn-primary">加入 QQ 群 →</a>
-      <a href="#skills" class="btn">看看我在做什么</a>
-    </div>
+<div id="toast">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4.4a1.35 1.35 0 1 1 0 2.7 1.35 1.35 0 0 1 0-2.7Zm1.7 11.1h-3.4v-1.6h.9v-4.1h-.9v-1.6h2.5v5.7h.9Z"/></svg>
+  <span id="toastText"></span>
+</div>
 
-    <div class="stats">
-      <div class="stat"><b>Mscn_qwq</b><span>创始人 / 唯一成员</span></div>
-      <div class="stat"><b>307703467</b><span>官方 QQ 群</span></div>
-      <div class="stat"><b>∞</b><span>折腾的热情</span></div>
-    </div>
-  </div>
+<div class="cover">
+  <img class="bg" id="bgImg" referrerpolicy="no-referrer" alt="background">
+  <div class="gray"></div>
+</div>
 
-  <!-- 关于 -->
-  <section id="about">
-    <div class="wrap reveal">
-      <span class="eyebrow">About</span>
-      <h2>我们是谁</h2>
-      <p class="sub">heyiweiTeam 由 Mscn_qwq 创建。</p>
-      <div class="grid">
-        <div class="card"><div class="ico">🧩</div><h3>从小处做起</h3><p>一个能解决具体痛点的小程序，胜过十个停留在文档里的宏伟计划。</p></div>
-        <div class="card"><div class="ico">🔍</div><h3>喜欢研究</h3><p>程序怎么运行、数据怎么流动、边界在哪里 —— 搞明白的过程本身就是乐趣。</p></div>
-        <div class="card"><div class="ico">🤝</div><h3>开放交流</h3><p>想法、代码、踩过的坑都欢迎丢进群里，一起讨论比一个人闷头写快得多。</p></div>
-      </div>
-    </div>
-  </section>
+<main id="main">
+  <div class="container">
+    <div class="all">
 
-  <!-- 方向 -->
-  <section id="skills">
-    <div class="wrap reveal">
-      <span class="eyebrow">Focus</span>
-      <h2>我在折腾的方向</h2>
-      <p class="sub">兴趣驱动，随手更新。以下是日常投入比较多的几块。</p>
-      <div class="grid">
-        <div class="card"><div class="ico">🧀</div><h3>编写奶酪</h3><p>Windows 平台实用小工具，帮忙清理电脑垃圾。</p></div>
-        <div class="card"><div class="ico">🧪</div><h3>程序分析</h3><p>静态解析、结构识别与行为观察，理解一个可执行文件到底做了什么。</p></div>
-        <div class="card"><div class="ico">🚀</div><h3>持续更新</h3><p>项目长期维护，有新点子就迭代，欢迎提出需求与反馈。</p></div>
-      </div>
-    </div>
-  </section>
+      <section class="left">
+        <div class="logo">
+          <img class="logo-img" src="./img/ico.jpg" alt="HeyiweiTeam">
+          <div class="name">HeyiweiTeam</div>
+        </div>
 
-  <!-- 创始人 -->
-  <section id="founder">
-    <div class="wrap reveal">
-      <span class="eyebrow">Founder</span>
-      <h2>创始人</h2>
-      <p class="sub">团队的发起人与唯一成员。</p>
-      <div class="founder">
-        <div class="avatar"><img src="ico.jpg" alt="Mscn_qwq"></div>
-        <div style="flex:1;min-width:240px">
-          <h3 style="font-size:24px">Mscn_qwq</h3>
-          <p style="color:var(--muted);margin-top:6px">
-            heyiweiTeam 创始人。热爱编写小程序、研究小程序，喜欢把复杂的东西拆开再重新拼好。
-          </p>
-          <div>
-            <span class="tag">小程序开发</span>
-            <span class="tag">程序研究</span>
-            <span class="tag">工具控</span>
+        <div class="description cards">
+          <p>Hello World!</p>
+          <p>HeyiweiTeam 的小站，在2026年存活于互联网的边缘</p>
+        </div>
+
+        <div class="social">
+          <a href="https://space.bilibili.com/3691007851890955" target="_blank" rel="noopener" title="Bilibili">
+            <img class="icon" data-fallback="📺" src="https://api.iconify.design/ri/bilibili-fill.svg?color=white" alt="Bilibili">
+          </a>
+          <a id="mailBtn" title="点击复制邮箱">
+            <img class="icon" data-fallback="✉️" src="https://api.iconify.design/ri/mail-fill.svg?color=white" alt="Email">
+          </a>
+        </div>
+      </section>
+
+      <section class="right">
+        <div class="row1">
+          <div class="cards hitokoto" id="hitokotoCard" title="点击换一句">
+            <div class="quote-text" id="quoteText"></div>
+            <div class="quote-from" id="quoteFrom"></div>
+          </div>
+
+          <div class="cards function">
+            <div class="date" id="dateText">----</div>
+            <div class="time" id="timeText">--:--:--</div>
+            <div class="weather" id="weatherText" title="点击刷新天气">⛅ 天气获取中...</div>
           </div>
         </div>
-        <a href="#community" class="btn btn-primary">联系我</a>
-      </div>
-    </div>
-  </section>
 
-  <!-- 社区 -->
-  <section id="community">
-    <div class="wrap reveal">
-      <span class="eyebrow">Community</span>
-      <h2>直接和我聊聊</h2>
-      <p class="sub">技术支持、想法交流、合作咨询，全部都在 QQ 群里进行。</p>
-      <div class="qq">
-        <div>
-          <div style="color:var(--muted);font-size:14px">官方 QQ 群</div>
-          <div class="qq-num" id="qqNum">307703467</div>
-          <div style="color:var(--muted);font-size:14px;margin-top:6px">
-            在 QQ 中搜索群号即可申请加入。
-          </div>
+        <div class="links-title">
+          <img class="icon" data-fallback="🔗" src="https://api.iconify.design/ri/link.svg?color=white" alt="links">
+          <span>网站列表</span>
         </div>
-        <div>
-          <button class="btn btn-primary" id="copyBtn">复制群号</button>
+
+        <div class="tiles">
+          <a class="tile" href="https://qm.qq.com/q/PqAJOAbA8o" target="_blank" rel="noopener">
+            <img class="icon" data-fallback="🐧" src="https://api.iconify.design/ri/qq-fill.svg?color=white" alt="QQ">
+            <span>QQ群</span>
+          </a>
+          <a class="tile" href="https://wtafc.pages.dev" target="_blank" rel="noopener">
+            <img class="icon" data-fallback="🧀" src="https://api.iconify.design/mdi/cheese.svg?color=white" alt="奶酪">
+            <span>奶酪客户端</span>
+          </a>
         </div>
-      </div>
+      </section>
+
     </div>
-  </section>
+  </div>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="f-grid">
-      <div>
-        <a href="#top" class="brand"><img src="ico.jpg" alt="heyiweiTeam" class="logo"> heyiweiTeam</a>
-        <p style="color:var(--muted);font-size:14.5px;margin-top:12px;max-width:320px">
-          热爱编写小程序，研究小程序。
-        </p>
-      </div>
-      <div>
-        <h4>导航</h4>
-        <ul>
-          <li><a href="#about">关于我们</a></li>
-          <li><a href="#skills">研究方向</a></li>
-          <li><a href="#founder">创始人</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>联系</h4>
-        <ul>
-          <li><a href="#community">QQ 群 307703467</a></li>
-          <li><a href="#founder">Mscn_qwq</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="copy">
-      <span>© <span id="year"></span> heyiweiTeam. All rights reserved.</span>
-      <span>Built with ❤️ by Mscn_qwq</span>
-    </div>
-  </div>
-</footer>
-
-<div id="toast">已复制群号 307703467</div>
+<footer id="footer">HeyiweiTeam 2025 - 2026</footer>
 
 <script>
-  // 年份
-  document.getElementById('year').textContent = new Date().getFullYear();
+var CONFIG = {
+  city: '北京',        
+  lat: 39.90,          
+  lon: 116.40,
+  mail: '1721646625@qq.com'
+};
 
-  // 移动端菜单
-  const menu = document.getElementById('menu');
-  document.getElementById('burger').onclick = () => menu.classList.toggle('open');
-  menu.querySelectorAll('a').forEach(a => a.onclick = () => menu.classList.remove('open'));
+/* ---------- 提示条 ---------- */
+var toastTimer=null;
+function showToast(html,ms){
+  var t=document.getElementById('toast');
+  document.getElementById('toastText').innerHTML=html;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove('show')},ms||4000);
+}
+function greetWord(){
+  var h=new Date().getHours();
+  return h<6?'夜深了':h<12?'早上好':h<14?'中午好':h<18?'下午好':'晚上好';
+}
+setTimeout(function(){ showToast('<b>'+greetWord()+'</b> 欢迎来到我的主页'); },800);
 
-  // 复制群号
-  const toast = document.getElementById('toast');
-  document.getElementById('copyBtn').onclick = async () => {
-    const num = document.getElementById('qqNum').textContent.trim();
-    try { await navigator.clipboard.writeText(num); }
-    catch(e){
-      const t = document.createElement('textarea');
-      t.value = num; document.body.appendChild(t); t.select();
-      document.execCommand('copy'); t.remove();
+/* ---------- 图标失败 → emoji ---------- */
+document.querySelectorAll('img.icon').forEach(function(im){
+  im.addEventListener('error',function(){
+    var s=document.createElement('span');
+    s.className='icon-emoji';
+    s.textContent=im.dataset.fallback||'•';
+    im.replaceWith(s);
+  });
+});
+
+/* ---------- 邮箱复制 ---------- */
+async function copyText(txt){
+  try{ await navigator.clipboard.writeText(txt); return true; }catch(e){}
+  try{
+    var ta=document.createElement('textarea');
+    ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    var ok=document.execCommand('copy'); ta.remove(); return ok;
+  }catch(e){ return false; }
+}
+document.getElementById('mailBtn').addEventListener('click',async function(ev){
+  ev.preventDefault();
+  var ok=await copyText(CONFIG.mail);
+  if(ok){ showToast(' 邮箱已复制：'+CONFIG.mail); }
+  else{ showToast('复制失败，正在打开邮件客户端...'); window.location.href='mailto:'+CONFIG.mail; }
+});
+
+/* ---------- 光标 ---------- */
+(function(){
+  var cur=document.getElementById('cursor');
+  if(!matchMedia('(pointer:fine)').matches){cur.remove();return}
+  var cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
+  document.addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;cur.classList.remove('hidden')});
+  document.addEventListener('mouseout',function(e){if(!e.relatedTarget)cur.classList.add('hidden')});
+  document.addEventListener('mouseover',function(e){if(e.target.closest('a,button,.cards,input'))cur.classList.add('active')});
+  document.addEventListener('mouseleave',function(){cur.classList.add('hidden')});
+  (function loop(){cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.left=(cx-9)+'px';cur.style.top=(cy-9)+'px';requestAnimationFrame(loop)})();
+})();
+
+/* ---------- 时钟 ---------- */
+function pad(n){return n<10?'0'+n:''+n}
+function tick(){
+  var n=new Date();
+  document.getElementById('timeText').textContent=pad(n.getHours())+':'+pad(n.getMinutes())+':'+pad(n.getSeconds());
+  document.getElementById('dateText').textContent=n.getFullYear()+' 年 '+(n.getMonth()+1)+' 月 '+n.getDate()+' 日 星期'+'日一二三四五六'.charAt(n.getDay());
+}
+tick();setInterval(tick,1000);
+
+/* ---------- 背景：只读取本地 img/bg1~8，无图则显示内置渐变 ---------- */
+function shuffled(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+var GRAD="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='1600'%20height='900'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%232b5876'/%3E%3Cstop%20offset='1'%20stop-color='%234e4376'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='100%25'%20height='100%25'%20fill='url(%23g)'/%3E%3C/svg%3E";
+var BGS=(function(){
+  var list=[];
+  shuffled([1,2,3,4,5,6,7,8]).forEach(function(n){
+    ['jpg','png','webp'].forEach(function(ext){ list.push('./img/bg'+n+'.'+ext); });
+  });
+  list.push(GRAD); /* 彻底删除了所有在线图床，只保留本地和内置渐变兜底 */
+  return list;
+})();
+var bgImg=document.getElementById('bgImg'), bgIdx=0;
+function showBg(i){
+  if(i>=BGS.length)i=BGS.length-1;
+  bgIdx=i;
+  bgImg.onerror=function(){ if(bgIdx+1<BGS.length) showBg(bgIdx+1); };
+  bgImg.onload=function(){ bgImg.style.animation='none';void bgImg.offsetWidth;bgImg.style.animation=''; };
+  bgImg.src=BGS[i];
+}
+showBg(0);
+
+/* ---------- 天气 (纯净版：freeipapi + Open-Meteo + CONFIG兜底，无缓存) ---------- */
+var WMO={0:['☀️','晴'],1:['🌤️','多云'],2:['⛅','多云'],3:['☁️','阴'],45:['🌫️','雾'],48:['🌫️','雾'],51:['🌦️','小雨'],53:['🌦️','小雨'],55:['🌧️','雨'],56:['🌧️','冻雨'],57:['🌧️','冻雨'],61:['🌦️','小雨'],63:['🌧️','中雨'],65:['🌧️','大雨'],66:['🌧️','冻雨'],67:['🌧️','冻雨'],71:['🌨️','小雪'],73:['🌨️','中雪'],75:['❄️','大雪'],77:['❄️','雪'],80:['🌦️','阵雨'],81:['🌧️','阵雨'],82:['⛈️','强阵雨'],85:['🌨️','阵雪'],86:['❄️','阵雪'],95:['⛈️','雷暴'],96:['⛈️','雷暴伴冰雹'],99:['⛈️','雷暴伴冰雹']};
+
+function fetchJSON(url,ms){
+  ms=ms||8000;
+  var ctl=('AbortController' in window)?new AbortController():null;
+  var t=setTimeout(function(){if(ctl)ctl.abort()},ms);
+  return fetch(url,ctl?{signal:ctl.signal}:{}).then(function(r){if(!r.ok)throw 0;return r.json()}).finally(function(){clearTimeout(t)});
+}
+
+function setWeather(s,src){
+  var el=document.getElementById('weatherText');
+  s=String(s==null?'':s).replace(/\s+/g,' ').trim();
+  if(!s || s.charAt(0)==='<' || s.length>64) return false;
+  el.textContent=s;
+  el.title='来源：'+src+' ｜ '+s+'（点击刷新）';
+  return true;
+}
+
+async function getWeather(){
+  var el=document.getElementById('weatherText');
+  el.textContent='⛅ 正在获取位置与天气...';
+  var finalText = '', finalSrc = '';
+
+  try{
+    // 步骤 A：使用 freeipapi 获取 IP 和 城市
+    var ipData = await fetchJSON('https://freeipapi.com/api/json/', 6000);
+    var city = ipData.cityName || '未知';
+    var lat = ipData.latitude;
+    var lon = ipData.longitude;
+    var ip = ipData.ipAddress;
+    
+    // 步骤 B：使用 Open-Meteo 获取精准天气
+    var meteoUrl = 'https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto&forecast_days=1';
+    var meteo = await fetchJSON(meteoUrl, 8000);
+    
+    if(meteo && meteo.current){
+      var w = WMO[meteo.current.weather_code]||['🌡️','未知'];
+      finalText = w[0]+' '+w[1]+' '+Math.round(meteo.current.temperature_2m)+'°C · 湿度 '+meteo.current.relative_humidity_2m+'% · 风 '+Math.round(meteo.current.wind_speed_10m)+'km/h · '+city;
+      finalSrc = 'IP定位 ('+ip+')';
     }
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 1800);
-  };
+  }catch(e){
+    // 终极兜底：使用 CONFIG 里的默认城市和经纬度
+    try{
+      var meteoUrl = 'https://api.open-meteo.com/v1/forecast?latitude='+CONFIG.lat+'&longitude='+CONFIG.lon+'&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto&forecast_days=1';
+      var meteo = await fetchJSON(meteoUrl, 8000);
+      var w = WMO[meteo.current.weather_code]||['🌡️','未知'];
+      finalText = w[0]+' '+w[1]+' '+Math.round(meteo.current.temperature_2m)+'°C · 湿度 '+meteo.current.relative_humidity_2m+'% · 风 '+Math.round(meteo.current.wind_speed_10m)+'km/h · '+CONFIG.city;
+      finalSrc = '默认兜底城市';
+    }catch(e2){}
+  }
 
-  // 滚动淡入
-  const io = new IntersectionObserver(es => {
-    es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, {threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  if(finalText && setWeather(finalText, finalSrc)){
+    // 成功获取
+  } else {
+    el.textContent='⛅ 天气获取失败（点击重试）';
+    el.title='点击刷新天气';
+  }
+}
+
+getWeather();
+setInterval(getWeather, 600000);
+document.getElementById('weatherText').addEventListener('click',function(){ getWeather(); });
+
+/* ---------- 语录 ---------- */
+var QUOTES=[
+ {t:'贵需慢慢开，心机则味散',s:'网络'},{t:'我要使用黑卡！',s:'黑卡哥'},{t:'我的克劳德被封号了！',s:'网络'},
+ {t:'我操中转站跑路了',s:'网络'},{t:'这个二胡怎么获取啊？',s:'GB'},{t:'我有这个客户端的src。',s:'网络'},
+ {t:'见证者，为见证而来。铭记着，位铭记人生',s:'原神'},{t:'满是烟味的我，怎么配得上满是香味的你',s:'灭建国'},
+ {t:'你敢开贵，我已经报警了',s:'网络'},{t:'路漫漫其修远兮，吾将上下而求索。',s:'屈原'},
+ {t:'长风破浪会有时，直挂云帆济沧海。',s:'李白'},{t:'千里之行，始于足下。',s:'老子'},
+ {t:'天行健，君子以自强不息。',s:'《周易》'},{t:'其实地上本没有路，走的人多了，也便成了路。',s:'鲁迅'},
+ {t:'黑夜给了我黑色的眼睛，我却用它寻找光明。',s:'顾城'},{t:'卑鄙是卑鄙者的通行证，高尚是高尚者的墓志铭。',s:'北岛'},
+ {t:'从前的日色变得慢，车、马、邮件都慢。',s:'木心'},{t:'愿你有一个灿烂的前程，愿你有情人终成眷属。',s:'海子'},
+ {t:'世界以痛吻我，要我报之以歌。',s:'泰戈尔'},{t:'一个人可以被毁灭，但不能被打败。',s:'海明威'},
+ {t:'我们都生活在阴沟里，但仍有人仰望星空。',s:'王尔德'},{t:'知道为什么而活的人，便能生存。',s:'尼采'},
+ {t:'位我上者，灿烂星空；道德律令，在我心中。',s:'康德'},{t:'一切都是瞬息，一切都将会过去；而那过去了的，就会成为亲切的怀恋。',s:'普希金'}
+];
+var qi=Math.floor(Math.random()*QUOTES.length);
+function showQuote(){
+  var q=QUOTES[qi];
+  var t=document.getElementById('quoteText');
+  t.style.animation='none';void t.offsetWidth;t.style.animation='';
+  t.textContent=q.t;
+  document.getElementById('quoteFrom').textContent='—— '+q.s;
+}
+showQuote();
+document.getElementById('hitokotoCard').addEventListener('click',function(){qi=(qi+1)%QUOTES.length;showQuote()});
+setInterval(function(){qi=(qi+1)%QUOTES.length;showQuote()},15000);
 </script>
 </body>
 </html>
